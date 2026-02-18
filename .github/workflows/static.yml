@@ -1,0 +1,155 @@
+# Simple workflow for deploying static c<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Aayusha ❤️</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 380px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease;
+  }
+
+  h1 {
+    color: #d63384;
+  }
+
+  p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  button {
+    padding: 12px 25px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #d63384;
+    color: white;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .heart, .confetti {
+    position: absolute;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Happy Birthday, Aayusha 🎂❤️</h1>
+  <p>
+    Today is a very special day because the most beautiful and charming person came into this world.  
+    I feel lucky to have you in my life.
+
+    <br><br>
+    You are stunning not just because of your looks, but because of your heart, your kindness, and the way you make everything brighter.  
+    These months with you have been some of the most meaningful moments of my life.
+
+    <br><br>
+    I hope this year brings you happiness, success, peace, and everything you dream of.  
+    No matter where life takes us, I will always wish the best for you and stand beside you.
+
+    <br><br>
+    Thank you for being you. ❤️
+  </p>
+
+  <button onclick="surprise()">Click for a surprise 🎁</button>
+</div>
+
+<script>
+function surprise() {
+  document.body.innerHTML =
+    "<h1 style='color:white;text-align:center;margin-top:40vh;'>You make my life more beautiful every day. I’m grateful for you. Happy Birthday, my favourite person ❤️🎂</h1>";
+}
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🎉";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 12 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
+ontent to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
